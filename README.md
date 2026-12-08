@@ -1,0 +1,111 @@
+# @nace-ai/mcp
+
+Connect any MCP client that runs a local command (Claude Code, Codex, Cursor, Claude Desktop, OpenCode, Pi and others)
+to Nace's hosted MCP server: calibrated decisions from Drex and, with a key or sign-in, document parsing and
+extraction, workspace search and jobs.
+
+It is a thin launcher. It relays the MCP messages between your agent (stdio) and
+`https://console.nace.ai/mcp` (Streamable HTTP); the hosted server does the work. Nothing else runs on your machine.
+
+> **`npx @nace-ai/mcp`, never `npx nace-mcp`.** The unscoped `nace-mcp` on npm is an unrelated server by someone else.
+> Nace's local Python server is `uvx nace-mcp` on PyPI.
+
+## Quick start
+
+```bash
+claude mcp add nace -- npx -y @nace-ai/mcp
+```
+
+Run `/mcp` in Claude Code to check that it connected. Without a key, the agent gets `decide` and `list_models`
+within the [free limits](https://console.nace.ai/docs/developer-tools/hosted-mcp#free-limits).
+
+With a key from the [API Keys page](https://console.nace.ai/dashboard/api-keys), the agent also gets workspaces,
+document parsing and extraction, and jobs:
+
+```bash
+claude mcp add nace --env NACE_API_KEY=nace_sk_... -- npx -y @nace-ai/mcp
+```
+
+Or sign in with your Nace account once, in a terminal, instead of using a key:
+
+```bash
+npx @nace-ai/mcp login
+```
+
+Node.js 20 or later.
+
+## Which server it connects to
+
+| You have | It connects to | Tools |
+| --- | --- | --- |
+| `NACE_API_KEY`, or the key `nace login` / `nace-mcp login` saved in `~/.nace/config.toml` | `https://console.nace.ai/mcp/oauth` with the key | Decisions, workspaces, documents, jobs |
+| A sign-in saved by `npx @nace-ai/mcp login` | `https://console.nace.ai/mcp/oauth`, signed in | Decisions, workspaces, documents, jobs |
+| Neither | `https://console.nace.ai/mcp` | `decide`, `list_models` (free limits) |
+
+`--keyless` uses `https://console.nace.ai/mcp` even with a key (it has `route`, which needs a key). The
+[remote MCP server docs](https://console.nace.ai/docs/developer-tools/hosted-mcp) list every tool.
+
+## Other agents
+
+Codex:
+
+```bash
+codex mcp add nace --env NACE_API_KEY=nace_sk_... -- npx -y @nace-ai/mcp
+```
+
+Cursor (`~/.cursor/mcp.json`), Claude Desktop (`claude_desktop_config.json`) and other clients with an `mcpServers` file:
+
+```json
+{
+  "mcpServers": {
+    "nace": {
+      "command": "npx",
+      "args": ["-y", "@nace-ai/mcp"],
+      "env": { "NACE_API_KEY": "nace_sk_..." }
+    }
+  }
+}
+```
+
+OpenCode (`opencode.json`):
+
+```json
+{ "mcp": { "nace": { "type": "local", "command": ["npx", "-y", "@nace-ai/mcp"], "enabled": true } } }
+```
+
+Leave out the key to use the free limits or a saved sign-in. Don't write a key into a config file you commit.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `nace-ai-mcp` | Serve over stdio. Your agent runs it. Stdout carries the protocol; messages go to stderr. |
+| `nace-ai-mcp login` | Sign in to Nace in your browser. The sign-in is saved to `~/.nace/mcp-oauth.json` (mode 0600). |
+| `nace-ai-mcp logout` | Forget the saved sign-in. |
+| `--keyless` | Use `https://console.nace.ai/mcp` even with a key. |
+| `--url URL` | Connect to another MCP URL (https, or loopback http). |
+| `--version`, `--help` | Print the version or the usage. |
+
+`npx @nace-ai/mcp <command>` runs the same commands without installing.
+
+| Variable | Use |
+| --- | --- |
+| `NACE_API_KEY` | API key; wins over the saved one. |
+| `NACE_CONFIG_PATH` | Where the saved key is read from (default `~/.nace/config.toml`). |
+| `NACE_MCP_OAUTH_PATH` | Where the sign-in is saved (default `~/.nace/mcp-oauth.json`). |
+| `NACE_MCP_NO_BROWSER` | Print the sign-in link instead of opening a browser. |
+
+Requests carry `X-Nace-Client: mcp-npm-nace/<version>`, so Nace can count how this launcher is used. They carry no
+other information about your machine.
+
+## Development
+
+```bash
+npm ci
+npm test                    # unit tests and a relay test against a local stand-in server
+node scripts/smoke.mjs      # live: start the launcher and list the hosted server's tools
+```
+
+## License
+
+MIT
