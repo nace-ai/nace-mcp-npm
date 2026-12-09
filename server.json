@@ -3,8 +3,13 @@
   "name": "ai.nace/mcp",
   "title": "Nace",
   "description": "Decisions with calibrated probabilities; document parsing and extraction after sign-in.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://console.nace.ai/docs/developer-tools/hosted-mcp",
+  "icons": [
+    { "src": "https://console.nace.ai/icon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
+    { "src": "https://console.nace.ai/icons/console-512.png", "mimeType": "image/png", "sizes": ["512x512"] },
+    { "src": "https://console.nace.ai/icons/console-192.png", "mimeType": "image/png", "sizes": ["192x192"] }
+  ],
   "repository": {
     "url": "https://github.com/nace-ai/nace-mcp-npm",
     "source": "github"
