@@ -14,3 +14,12 @@ test("package.json and server.json agree on the registry name and npm version", 
   assert.equal(npm.identifier, pkg.name);
   assert.equal(npm.version, pkg.version);
 });
+
+// Directories that read the registry (mcptry, and clients that show a server's
+// logo) score or show the listing by its icon. The registry takes HTTPS only.
+test("server.json lists HTTPS icons served by console.nace.ai", () => {
+  assert.ok(server.icons?.length > 0);
+  for (const icon of server.icons) {
+    assert.match(icon.src, /^https:\/\/console\.nace\.ai\//);
+  }
+});
