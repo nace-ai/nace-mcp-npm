@@ -1,0 +1,57 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.nace/mcp",
+  "title": "Nace",
+  "description": "Decisions with calibrated probabilities; document parsing and extraction after sign-in.",
+  "version": "1.0.0",
+  "websiteUrl": "https://console.nace.ai/docs/developer-tools/hosted-mcp",
+  "repository": {
+    "url": "https://github.com/nace-ai/nace-mcp-npm",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://console.nace.ai/mcp?via=mcp-registry"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://console.nace.ai/mcp/oauth"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@nace-ai/mcp",
+      "version": "0.1.1",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "NACE_API_KEY",
+          "description": "Optional Nace API key. Without one, the free keyless tools are used, or run `npx @nace-ai/mcp login` to sign in.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    },
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "nace-mcp",
+      "version": "0.8.3",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "NACE_API_KEY",
+          "description": "Nace API key, or run `uvx nace-mcp login` once to save one.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

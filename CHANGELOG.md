@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- `package.json` names the server `ai.nace/mcp` (`mcpName`), so the official MCP registry can list this package. `server.json` holds the registry entry. No change to what the launcher does.
+
 ## 0.1.0
 
 The first release.
