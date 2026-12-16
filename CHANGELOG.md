@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2 (registry entry 1.0.3)
+
+- The README, `--help` and the startup message say `decide` needs a Nace API key or a sign-in. Without either,
+  only `list_models` answers. The hosted server has no free keyless tier, so the old "free limits" wording was wrong.
+- The registry entry points at this npm version.
+
+## Registry entry 1.0.2
+
+- The `NACE_API_KEY` description says the key is needed for `decide` and the document tools.
+
 ## Registry entry 1.0.1
 
 - `server.json` lists the Nace icon (SVG, and PNG at 512 and 192 pixels, served from console.nace.ai), so registry directories show the logo. The npm package is unchanged at 0.1.1.

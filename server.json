@@ -3,7 +3,7 @@
   "name": "ai.nace/mcp",
   "title": "Nace",
   "description": "Decisions with calibrated probabilities; document parsing and extraction after sign-in.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "websiteUrl": "https://console.nace.ai/docs/developer-tools/hosted-mcp",
   "icons": [
     { "src": "https://console.nace.ai/icon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
@@ -29,7 +29,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@nace-ai/mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {
