@@ -23,7 +23,7 @@ claude mcp add nace -- npx -y @nace-ai/mcp
 ```
 
 Run `/mcp` in Claude Code to check that it connected. Without a key, only `list_models` answers: `decide` needs a
-Nace API key or a sign-in, and called without one it says how to add a key. New accounts get a signup balance to try it.
+Nace API key or a sign-in, and called without one it says how to add a key. A new account gets $5 of usage to try it.
 
 With a key from the [API Keys page](https://console.nace.ai/dashboard/api-keys), the agent also gets workspaces,
 document parsing and extraction, and jobs:
@@ -39,6 +39,37 @@ npx @nace-ai/mcp login
 ```
 
 Node.js 20 or later.
+
+## Ways to connect
+
+This launcher is one of four ways to reach Nace's tools. All of them need a Nace API key or a sign-in for anything
+beyond `list_models`.
+
+| Way | Use it when | Tools |
+| --- | --- | --- |
+| `https://console.nace.ai/mcp` | Your client connects to a URL (Streamable HTTP) and you want decisions. | `decide`, `list_models`, `route` |
+| `https://console.nace.ai/mcp/oauth` | You use a Claude or ChatGPT connector (OAuth sign-in), or a client that sends an `Authorization` header. | 35: decisions, documents, workspaces, domains, jobs |
+| `npx -y @nace-ai/mcp` (this package) | Your client only runs a local command. It relays to one of the two URLs above. | Same as the URL it relays to |
+| `uvx nace-mcp` ([PyPI](https://pypi.org/project/nace-mcp/)) | You want local file uploads, image files for `decide`, saved-schema edits or job file downloads. | 44 |
+
+The [remote MCP server docs](https://console.nace.ai/docs/developer-tools/hosted-mcp) cover the two URLs and the
+[local MCP server docs](https://console.nace.ai/docs/developer-tools/mcp) cover `uvx nace-mcp`.
+
+## Tools
+
+With a key or a sign-in, the agent gets these tools from `https://console.nace.ai/mcp/oauth`:
+
+| Group | Tools |
+| --- | --- |
+| Decisions | `decide` (yes/no, choice and score questions, each answer with probabilities), `list_models`, `route`, `locate_text`, `box_image` |
+| Documents | `parse_document` (PDF, scans, Office files, HTML and email to Markdown, with OCR), `extract_document` (JSON Schema fields with the page or cell range they came from), `split_document`, `classify_document`, `ground_document`, `list_extraction_schemas`, `get_extraction_schema` |
+| Jobs | `list_jobs`, `get_job`, `get_job_file` |
+| Workspaces | `list_workspaces`, `list_workspace_files`, `get_workspace_stats`, `search_workspace`, `ask_workspace_qa`, `create_workspace`, `upload_workspace_file`, `ingest_workspace`, `delete_workspace`, `delete_workspace_file`, `list_storage_connections` |
+| Domains | `list_domains`, `get_domain`, `create_domain`, `update_domain`, `publish_domain`, `duplicate_domain` |
+| Account | `get_account_status`, `get_workspace_usage`, `get_profile` |
+
+`decide` returns probabilities, not generated text: pick a threshold for each question by what a wrong answer costs.
+Document tools start a job and wait for it; a failed or cancelled job is not charged.
 
 ## Which server it connects to
 
@@ -84,7 +115,8 @@ Leave out the key to use a saved sign-in; with neither, only `list_models` answe
 ## Guides
 
 - [Convert scanned PDFs to Markdown with OCR](https://console.nace.ai/docs/tasks/scanned-pdf-to-markdown)
-- [NDI vs LlamaParse and Reducto](https://console.nace.ai/docs/compare/ndi-vs-llamaparse-and-reducto)
+- [Extract invoice data from PDFs to JSON with citations](https://console.nace.ai/docs/tasks/extract-invoice-data)
+- [LLM-as-a-judge with a probability instead of a 1-10 score](https://console.nace.ai/docs/tasks/llm-as-a-judge)
 - [Check an AI agent's shell commands and tool calls before they run](https://console.nace.ai/docs/tasks/check-agent-tool-calls)
 
 ## Commands
