@@ -24,7 +24,7 @@ Options:
 Which server it uses:
   NACE_API_KEY, or the key \`nace login\` saved  ->  ${SIGNED_IN_URL} with the key
   a saved \`login\`                             ->  ${SIGNED_IN_URL} signed in
-  neither                                     ->  ${KEYLESS_URL}, free limits
+  neither                                     ->  ${KEYLESS_URL}, list_models only (decide needs a key)
 
 Docs: https://console.nace.ai/docs/developer-tools/hosted-mcp
 The PyPI server is \`uvx nace-mcp\`. \`npx nace-mcp\` is an unrelated package.`;
@@ -95,5 +95,5 @@ const target = pickTarget({
   keyless: values.keyless,
   signedIn: hasSignIn(values.url ?? SIGNED_IN_URL),
 });
-console.error(`@nace-ai/mcp ${VERSION}: ${target.url} (${target.auth === "none" ? "free limits, no key" : target.auth === "key" ? "API key" : "signed in"})`);
+console.error(`@nace-ai/mcp ${VERSION}: ${target.url} (${target.auth === "none" ? "no key: list_models only" : target.auth === "key" ? "API key" : "signed in"})`);
 await serve({ url: target.url, apiKey: target.auth === "key" ? apiKey : undefined, oauth: target.auth === "oauth" });
