@@ -81,6 +81,12 @@ OpenCode (`opencode.json`):
 
 Leave out the key to use a saved sign-in; with neither, only `list_models` answers. Don't write a key into a config file you commit.
 
+## Guides
+
+- [Convert scanned PDFs to Markdown with OCR](https://console.nace.ai/docs/tasks/scanned-pdf-to-markdown)
+- [NDI vs LlamaParse and Reducto](https://console.nace.ai/docs/compare/ndi-vs-llamaparse-and-reducto)
+- [Check an AI agent's shell commands and tool calls before they run](https://console.nace.ai/docs/tasks/check-agent-tool-calls)
+
 ## Commands
 
 | Command | What it does |
