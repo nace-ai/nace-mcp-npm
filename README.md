@@ -2,6 +2,8 @@
 
 [![mcptry](https://mcptry.com/badge/ai.nace/mcp)](https://mcptry.com/servers/ai.nace/mcp)
 
+Parse PDFs and scanned documents, extract fields with citations, and get calibrated yes/no decisions for AI agents.
+
 Connect any MCP client that runs a local command (Claude Code, Codex, Cursor, Claude Desktop, OpenCode, Pi and others)
 to Nace's hosted MCP server: calibrated decisions from Drex and, with a key or sign-in, document parsing and
 extraction, workspace search and jobs.
