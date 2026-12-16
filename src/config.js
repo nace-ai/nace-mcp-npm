@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 export const ORIGIN = "https://console.nace.ai";
-/** Keyless, within the free limits: `decide` and `list_models`. */
+/** Keyless: `list_models` answers; `decide` and `route` need a key. */
 export const KEYLESS_URL = `${ORIGIN}/mcp`;
 /** An API key or a Nace sign-in: decisions, documents, workspaces and jobs. */
 export const SIGNED_IN_URL = `${ORIGIN}/mcp/oauth`;

@@ -3,7 +3,7 @@
   "name": "ai.nace/mcp",
   "title": "Nace",
   "description": "Decisions with calibrated probabilities; document parsing and extraction after sign-in.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://console.nace.ai/docs/developer-tools/hosted-mcp",
   "icons": [
     { "src": "https://console.nace.ai/icon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
@@ -34,7 +34,7 @@
       "environmentVariables": [
         {
           "name": "NACE_API_KEY",
-          "description": "Optional Nace API key. Without one, the free keyless tools are used, or run `npx @nace-ai/mcp login` to sign in.",
+          "description": "Nace API key, needed for decide and the document tools. Without one, run `npx @nace-ai/mcp login` to sign in; with neither, only list_models answers.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"

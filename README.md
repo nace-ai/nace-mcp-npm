@@ -22,8 +22,8 @@ It is a thin launcher. It relays the MCP messages between your agent (stdio) and
 claude mcp add nace -- npx -y @nace-ai/mcp
 ```
 
-Run `/mcp` in Claude Code to check that it connected. Without a key, the agent gets `decide` and `list_models`
-within the [free limits](https://console.nace.ai/docs/developer-tools/hosted-mcp#free-limits).
+Run `/mcp` in Claude Code to check that it connected. Without a key, only `list_models` answers: `decide` needs a
+Nace API key or a sign-in, and called without one it says how to add a key. New accounts get a signup balance to try it.
 
 With a key from the [API Keys page](https://console.nace.ai/dashboard/api-keys), the agent also gets workspaces,
 document parsing and extraction, and jobs:
@@ -46,7 +46,7 @@ Node.js 20 or later.
 | --- | --- | --- |
 | `NACE_API_KEY`, or the key `nace login` / `nace-mcp login` saved in `~/.nace/config.toml` | `https://console.nace.ai/mcp/oauth` with the key | Decisions, workspaces, documents, jobs |
 | A sign-in saved by `npx @nace-ai/mcp login` | `https://console.nace.ai/mcp/oauth`, signed in | Decisions, workspaces, documents, jobs |
-| Neither | `https://console.nace.ai/mcp` | `decide`, `list_models` (free limits) |
+| Neither | `https://console.nace.ai/mcp` | `list_models` (`decide` asks for a key) |
 
 `--keyless` uses `https://console.nace.ai/mcp` even with a key (it has `route`, which needs a key). The
 [remote MCP server docs](https://console.nace.ai/docs/developer-tools/hosted-mcp) list every tool.
@@ -79,7 +79,7 @@ OpenCode (`opencode.json`):
 { "mcp": { "nace": { "type": "local", "command": ["npx", "-y", "@nace-ai/mcp"], "enabled": true } } }
 ```
 
-Leave out the key to use the free limits or a saved sign-in. Don't write a key into a config file you commit.
+Leave out the key to use a saved sign-in; with neither, only `list_models` answers. Don't write a key into a config file you commit.
 
 ## Commands
 
