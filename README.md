@@ -1,6 +1,7 @@
 # @nace-ai/mcp
 
 [![mcptry](https://mcptry.com/badge/ai.nace/mcp)](https://mcptry.com/servers/ai.nace/mcp)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/nace-ai/nace-mcp-npm)
 
 Parse PDFs and scanned documents to Markdown and extract fields with citations. Classify text, judge LLM outputs and gate agent actions with yes/no, choice and score answers that come with probabilities.
 
