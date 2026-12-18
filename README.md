@@ -17,6 +17,12 @@ It is a thin launcher. It relays the MCP messages between your agent (stdio) and
 > **`npx @nace-ai/mcp`, never `npx nace-mcp`.** The unscoped `nace-mcp` on npm is an unrelated server by someone else.
 > Nace's local Python server is `uvx nace-mcp` on PyPI.
 
+## Use it for
+
+- [Give Claude Code, Cursor or Codex an MCP server that parses PDFs to Markdown and extracts structured data into a JSON Schema, with a citation per field](https://console.nace.ai/docs/tasks/mcp-server-pdf-parsing)
+- [Give a coding agent an MCP server with a cheap classifier: a tool that answers yes/no questions with a probability](https://console.nace.ai/docs/tasks/mcp-server-yes-no-classifier)
+- [Let Codex or Claude Code read the scanned PDFs in a repo, and the tables inside them](https://console.nace.ai/docs/tasks/scanned-pdfs-in-codex-and-claude-code)
+
 ## Quick start
 
 ```bash
