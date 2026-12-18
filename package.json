@@ -1,9 +1,9 @@
 {
   "name": "@nace-ai/mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "mcpName": "ai.nace/mcp",
   "description": "Connect any stdio MCP client to Nace's hosted MCP server: Drex decisions, documents and workspaces.",
-  "keywords": ["mcp", "model-context-protocol", "nace", "drex", "claude-code", "cursor", "codex"],
+  "keywords": ["mcp", "model-context-protocol", "nace", "drex", "claude-code", "cursor", "codex", "pdf", "ocr", "document-parsing", "classifier", "guardrails"],
   "homepage": "https://console.nace.ai/docs/developer-tools/hosted-mcp",
   "repository": { "type": "git", "url": "git+https://github.com/nace-ai/nace-mcp-npm.git" },
   "bugs": { "url": "https://github.com/nace-ai/nace-mcp-npm/issues" },
