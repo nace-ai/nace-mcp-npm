@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.3 (registry entry 1.0.4)
+
+No change to what the launcher does; the version moves so npm shows the current README.
+
+- The README lists every way to connect, the hosted tools, and a "Use it for" section that links the task guides
+  (PDF parsing over MCP, a yes/no classifier over MCP, scanned PDFs in Codex and Claude Code).
+- `package.json` adds the keywords `pdf`, `ocr`, `document-parsing`, `classifier` and `guardrails`.
+- The registry entry points at this npm version and at nace-mcp 0.9.0 on PyPI.
+
 ## 0.1.2 (registry entry 1.0.3)
 
 - The README, `--help` and the startup message say `decide` needs a Nace API key or a sign-in. Without either,
