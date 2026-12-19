@@ -1,5 +1,9 @@
 # Changelog
 
+## Registry entry 1.0.6
+
+- The registry entry points at nace-mcp 0.9.1 on PyPI, whose description and keywords lead with the tasks (CON-625).
+
 ## 0.1.4 (registry entry 1.0.5)
 
 No change to what the launcher does; the version moves so npm and the registry show the new description.
