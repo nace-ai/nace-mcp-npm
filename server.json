@@ -3,7 +3,7 @@
   "name": "ai.nace/mcp",
   "title": "Nace",
   "description": "Classify text with calibrated probabilities; after sign-in, scanned PDFs to Markdown with OCR.",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "websiteUrl": "https://console.nace.ai/docs/developer-tools/hosted-mcp",
   "icons": [
     { "src": "https://console.nace.ai/icon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
@@ -29,7 +29,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@nace-ai/mcp",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {
