@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.nace/mcp",
   "title": "Nace",
-  "description": "Decisions with calibrated probabilities; document parsing and extraction after sign-in.",
+  "description": "Classify text with calibrated probabilities; after sign-in, scanned PDFs to Markdown with OCR.",
   "version": "1.0.4",
   "websiteUrl": "https://console.nace.ai/docs/developer-tools/hosted-mcp",
   "icons": [
