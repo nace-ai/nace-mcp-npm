@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.4 (registry entry 1.0.5)
+
+No change to what the launcher does; the version moves so npm and the registry show the new description.
+
+- The npm description leads with the tasks: scanned PDFs and Office files to Markdown with OCR and tables, fields
+  with citations, and text classification with calibrated probabilities, from Claude Code, Cursor or Codex.
+- `package.json` adds the keywords `mcp-server`, `pdf-to-markdown`, `table-extraction`, `document-extraction`,
+  `text-classification`, `llm-as-a-judge` and `content-moderation`.
+- The registry entry's description reads "Classify text with calibrated probabilities; after sign-in, scanned PDFs
+  to Markdown with OCR." It still points at nace-mcp 0.9.0 on PyPI.
+
 ## 0.1.3 (registry entry 1.0.4)
 
 No change to what the launcher does; the version moves so npm shows the current README.
